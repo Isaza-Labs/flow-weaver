@@ -56,10 +56,6 @@ The recordings below come from a local demo instance with synthetic lab devices.
 
 ![Asking the AI assistant for a reachability triage workflow: it lists snippets and devices, proposes a plan, creates the draft workflow after confirmation, simulates it, and the new workflow opens in the editor](./assets/screenshots/flowweaver-ai.gif)
 
-**Build a workflow in the visual editor.** Drag snippets from the palette, connect them, mark the failure branch, save, and simulate without contacting any device.
-
-![Building a workflow in the visual editor: nodes are dragged from the palette, connected, one branch is set to failure, then the workflow is saved and simulated](./assets/screenshots/flowweaver-build.gif)
-
 **Promote through QA to production.** Promotion to QA is refused until the workflow has a passing simulation. Promotion to production is refused until the QA copy has a recent successful run, and it needs a second approver.
 
 ![Promoting a workflow: draft to QA is blocked until a simulation passes, QA to production is blocked until a QA run succeeds, then it is promoted with a named approver](./assets/screenshots/flowweaver-promote.gif)
