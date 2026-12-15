@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Dashboard', () => {
   test('loads and shows stats cards', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h2')).toContainText('Dashboard');
+    await expect(page.locator('h2')).toContainText('Overview');
     // Should show stat cards
     await expect(page.locator('text=Devices')).toBeVisible();
     await expect(page.locator('text=Workflows')).toBeVisible();

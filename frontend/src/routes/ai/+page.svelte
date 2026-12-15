@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   import { onMount } from 'svelte';
   import {
     aiConversations, aiProviders, aiAgents,
@@ -43,7 +44,8 @@
 
 <svelte:head><title>AI · FlowWeaver</title></svelte:head>
 
-<div class="p-6 max-w-6xl mx-auto space-y-6">
+<div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="ai-studio" />
   <PageHeader
     title="AI"
     description="Agent workspace: chat with the assistant, manage providers, agents, skills, and API specs."

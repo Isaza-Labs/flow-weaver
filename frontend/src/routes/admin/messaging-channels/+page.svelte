@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   import { onMount } from 'svelte';
   import { copyText } from '$lib/utils/clipboard';
   import {
@@ -379,7 +380,8 @@
 
 <svelte:head><title>Messaging channels · FlowWeaver</title></svelte:head>
 
-<div class="p-6 space-y-6">
+<div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="integrations" />
   <PageHeader title="Messaging channels" description="Connect Slack, Teams, WhatsApp and Telegram to the agent.">
     {#snippet actions()}
       <Button variant="ghost" icon={RefreshCw} onclick={load}>Refresh</Button>

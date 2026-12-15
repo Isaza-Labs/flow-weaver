@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   import { onMount } from 'svelte';
   import {
     emailChannels,
@@ -280,11 +281,12 @@
   }
 </script>
 
-<svelte:head><title>Email · FlowWeaver</title></svelte:head>
+<svelte:head><title>Email channels · FlowWeaver</title></svelte:head>
 
-<div class="p-6 space-y-6">
+<div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="integrations" />
   <PageHeader
-    title="Email"
+    title="Email channels"
     description="SMTP relays workflows send mail through, one per provider account."
   >
     {#snippet actions()}

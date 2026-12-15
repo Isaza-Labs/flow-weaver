@@ -12,7 +12,7 @@
   import {
     Activity, Clock, CheckCircle2, AlertTriangle, Users, ShieldAlert,
     ArrowUpRight, BarChart3, LogIn, TrendingDown, Pause, Play,
-    Eye, FileText, Settings, Gauge, Palette,
+    Eye, FileText, Settings, Gauge, Palette, Lock,
   } from 'lucide-svelte';
 
   let queue = $state<Record<string, number> | null>(null);
@@ -310,6 +310,22 @@
               </div>
               <p class="text-xs text-surface-500 mt-0.5">
                 Global toggles — granular RBAC overlay, feature flags.
+              </p>
+            </div>
+          </div>
+        </a>
+        <a href="/permissions" class="block bg-surface-100-900/70 backdrop-blur-sm ring-1 ring-surface-200-800/80 rounded-lg p-4 transition-all duration-150 hover:ring-surface-300-700 hover:bg-surface-100-900 cursor-pointer group">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-md bg-surface-500/10 text-surface-700-300 flex items-center justify-center shrink-0 ring-1 ring-surface-500/30">
+              <Lock size={16} />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <div class="text-sm font-semibold text-surface-900-100">Permissions</div>
+                <ArrowUpRight size={12} class="text-surface-500 group-hover:text-primary-300 transition-colors" />
+              </div>
+              <p class="text-xs text-surface-500 mt-0.5">
+                Capability grants per user, scoped to an environment, device or resource.
               </p>
             </div>
           </div>

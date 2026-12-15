@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   // API spec catalog — OpenAPI 3.x YAML documents consumed by the agent's
   // dynamic tools (list_apis / discover_operations / operation_detail /
   // execute_operation). `api` is the filename-stem identifier the agent
@@ -206,6 +207,7 @@
 <svelte:head><title>API Specs · AI · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="ai-studio" />
   <PageHeader
     title="API specs"
     description="OpenAPI YAML documents the agent uses to discover and execute REST operations. `api` is the identifier the agent sees."
