@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
   import {
@@ -560,6 +561,7 @@
 <svelte:head><title>Integrations · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="integrations" />
   <PageHeader
     title="Integrations"
     description="External REST systems your workflows and the AI agent can call. Each integration bundles a base URL, credentials, and (optionally) scoped skills and specs."

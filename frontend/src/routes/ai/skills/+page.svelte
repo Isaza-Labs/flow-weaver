@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   // Prompt skill catalog — the markdown fragments concatenated into every
   // chat's system prompt (sorted by SortOrder then Name). Edits invalidate
   // SkillPromptLoader's cache on save so the next message picks them up.
@@ -221,6 +222,7 @@
 <svelte:head><title>Prompt Skills · AI · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="ai-studio" />
   <PageHeader
     title="Prompt skills"
     description={"Markdown fragments concatenated into every chat's system prompt. Sorted by sort-order (base.md = 0) then name. Supports {{CurrentDate}} and {{ToolList}}."}

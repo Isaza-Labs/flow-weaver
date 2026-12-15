@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   // AI agent CRUD. An agent is a named role bound to a provider with a
   // tool allowlist, temperature, iteration cap, and an optional trailing
   // system prompt (the skill catalog is prepended automatically).
@@ -230,6 +231,7 @@
 <svelte:head><title>AI Agents · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="ai-studio" />
   <PageHeader
     title="AI Agents"
     description="Named roles the chat controller binds to. Each agent picks a provider, a model, a tool allowlist, and optional extra system prompt."

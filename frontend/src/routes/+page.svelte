@@ -21,22 +21,22 @@
   } from 'lucide-svelte';
   import { prefsStore } from '$lib/stores/prefs.svelte';
   import { authStore } from '$lib/stores/auth.svelte';
-  import { NAV_DESTS, destByHref, type NavDest } from '$lib/nav';
+  import { NAV_DESTS, destByHref, canSee, type NavDest } from '$lib/nav/registry';
 
   // ── Quick access: editable dashboard shortcuts (persisted per browser) ──
   let editingLinks = $state(false);
   let addChoice = $state('');
-  const isAdmin = $derived(authStore.session?.role === 'admin');
-  // Stored hrefs → catalog destinations; drop unknown routes and admin-only
-  // ones this role can't reach.
+  const role = $derived(authStore.session?.role);
+  // Stored hrefs → catalog destinations; drop unknown routes and the ones this
+  // role can't reach.
   const quickDests = $derived.by((): NavDest[] =>
     prefsStore.quickLinks
       .map((href) => destByHref(href))
-      .filter((d): d is NavDest => !!d && (!d.adminOnly || isAdmin)),
+      .filter((d): d is NavDest => !!d && canSee(role, d.minRole)),
   );
   // Catalog entries not already pinned, visible to this role.
   const addableDests = $derived.by((): NavDest[] =>
-    NAV_DESTS.filter((d) => (!d.adminOnly || isAdmin) && !prefsStore.quickLinks.includes(d.href)),
+    NAV_DESTS.filter((d) => canSee(role, d.minRole) && !prefsStore.quickLinks.includes(d.href)),
   );
   function addSelected() {
     if (!addChoice) return;
@@ -95,10 +95,10 @@
   }
 </script>
 
-<svelte:head><title>Dashboard · FlowWeaver</title></svelte:head>
+<svelte:head><title>Overview · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-6">
-  <PageHeader title="Dashboard" description="Live overview of your automation fleet" />
+  <PageHeader title="Overview" description="Live overview of your automation fleet" />
 
   <!-- Quick access — user-editable shortcuts, persisted per browser. -->
   <section aria-label="Quick access">

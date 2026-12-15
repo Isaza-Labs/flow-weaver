@@ -294,7 +294,7 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
   },
   {
     match: (p) => p === '/ai',
-    title: 'Intelligence',
+    title: 'AI Studio',
     intro: 'The agent workspace: the chat surface, the providers that serve it, the agents that configure it, the prompt skills that shape it, and the API specs it can call.',
     tips: [
       'Start at Chat if you just want to build a workflow from a plain-English description',
@@ -440,7 +440,7 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
   },
   {
     match: (p) => p === '/email',
-    title: 'Email',
+    title: 'Email channels',
     intro: 'SMTP relays a workflow sends mail through. Register one per provider account — Gmail, Microsoft 365, SendGrid, Amazon SES, Mailgun or your own server.',
     tips: [
       'Picking a provider fills in host, port and encryption — you only supply the credentials',
@@ -738,7 +738,7 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
   // ---------- Other ----------
   {
     match: (p) => p === '/ai/skills',
-    title: 'AI Skills',
+    title: 'Prompt skills',
     intro: 'Markdown prompt fragments that shape every chat\'s system prompt. Edits invalidate the loader cache so the next message picks them up immediately.',
     tips: [
       'Skills are concatenated in SortOrder then Name',
@@ -779,7 +779,7 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
   },
   {
     match: (p) => p === '/',
-    title: 'Dashboard',
+    title: 'Overview',
     intro: 'Welcome to FlowWeaver — the home page. Use the sidebar on the left to navigate.',
     tips: [
       'Workflows: build and run network automation workflows',
@@ -787,7 +787,7 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
       'Devices: your network inventory',
       'Runs: history of every workflow execution',
       'Snippets: reusable building blocks workflows call',
-      'AI: chat with the workflow-builder to create workflows by describing them',
+      'Chat: ask the workflow-builder to create workflows by describing them',
     ],
     aiContext:
       'The user is on the FlowWeaver dashboard at /. This is the home page; the main navigation is in the left sidebar.',

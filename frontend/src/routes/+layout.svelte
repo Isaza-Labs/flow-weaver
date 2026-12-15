@@ -18,6 +18,7 @@
   import { themeStore } from '$lib/stores/theme.svelte';
   import { installShortcutListener } from '$lib/utils/shortcuts';
   import { focusTrap } from '$lib/utils/focusTrap';
+  import { footerPages } from '$lib/nav/registry';
   import { APP_VERSION } from '$lib/utils/version';
   import { HelpCircle, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-svelte';
 
@@ -165,6 +166,11 @@
   });
 
   const sidebarCollapsed = $derived(prefsStore.sidebarCollapsed);
+  // Themes is left out of the footer row: ThemeToggle's picker already opens it,
+  // and two palette icons side by side read as the same button.
+  const footer = $derived(
+    footerPages(authStore.session?.role).filter((p) => p.href !== '/themes'),
+  );
 </script>
 
 {#if isPublic}
@@ -226,42 +232,44 @@
         <Sidebar collapsed={sidebarCollapsed} />
       </div>
 
-      {#if authStore.session}
-        <div class="border-t border-surface-200-800/60 px-3 py-2 flex items-center gap-2 shrink-0 bg-surface-100-900/40">
-          <UserMenu />
-          {#if !sidebarCollapsed}
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-medium text-surface-900-100 truncate leading-tight">
-                {authStore.session.username}
-              </div>
-              <div class="text-[10px] text-surface-500 truncate leading-tight capitalize">
-                {authStore.session.role}
-              </div>
-            </div>
-          {/if}
-        </div>
-      {/if}
-
-      <div class="border-t border-surface-200-800/60 px-2 py-2 flex items-center justify-between gap-2 shrink-0 bg-surface-100-900/60">
-        <div class="flex items-center gap-1">
-          {#if !sidebarCollapsed && !guideStore.enabled}
-            <button
-              type="button"
-              onclick={() => guideStore.setEnabled(true)}
-              class="inline-flex items-center justify-center w-7 h-7 rounded-md text-surface-600-400 hover:text-surface-900-100 hover:bg-surface-200-800/60 cursor-pointer transition-colors"
-              title="Show guide mascot"
-              aria-label="Show guide mascot"
-            >
-              <HelpCircle size={14} />
-            </button>
-          {/if}
+      <!-- Footer, laid out as Nashira's: the personal shortcuts on one row (mode,
+           account, themes), then the identity chip that opens the user menu.
+           FlowWeaver adds the guide toggle, the rail collapse and the version. -->
+      <div class="border-t border-surface-200-800/60 p-2 shrink-0 bg-surface-100-900/40">
+        <div class="mb-1 flex items-center gap-0.5 {sidebarCollapsed ? 'flex-col' : 'px-1'}">
           {#if !sidebarCollapsed}
             <ThemeToggle />
+            {#each footer as item (item.href)}
+              {@const active = page.url.pathname === item.href}
+              <a
+                href={item.href}
+                aria-label={item.label}
+                title={item.label}
+                aria-current={active ? 'page' : undefined}
+                class="inline-flex items-center justify-center w-7 h-7 rounded-md transition-colors
+                  {active
+                    ? 'bg-primary-500/10 text-primary-700-300'
+                    : 'text-surface-600-400 hover:text-surface-900-100 hover:bg-surface-200-800/60'}"
+              >
+                <item.icon size={14} />
+              </a>
+            {/each}
+            {#if !guideStore.enabled}
+              <button
+                type="button"
+                onclick={() => guideStore.setEnabled(true)}
+                class="inline-flex items-center justify-center w-7 h-7 rounded-md text-surface-600-400 hover:text-surface-900-100 hover:bg-surface-200-800/60 cursor-pointer transition-colors"
+                title="Show guide mascot"
+                aria-label="Show guide mascot"
+              >
+                <HelpCircle size={14} />
+              </button>
+            {/if}
           {/if}
           <button
             type="button"
             onclick={() => prefsStore.toggleSidebar()}
-            class="hidden md:inline-flex items-center justify-center w-7 h-7 rounded-md text-surface-600-400 hover:text-surface-900-100 hover:bg-surface-200-800/60 cursor-pointer transition-colors"
+            class="hidden md:inline-flex items-center justify-center w-7 h-7 rounded-md text-surface-600-400 hover:text-surface-900-100 hover:bg-surface-200-800/60 cursor-pointer transition-colors {sidebarCollapsed ? '' : 'ml-auto'}"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-pressed={sidebarCollapsed}
@@ -273,8 +281,11 @@
             {/if}
           </button>
         </div>
+        {#if authStore.session}
+          <UserMenu collapsed={sidebarCollapsed} />
+        {/if}
         {#if !sidebarCollapsed}
-          <span class="text-[10px] font-mono text-surface-500 tabular-nums">v{APP_VERSION}</span>
+          <div class="px-2 pt-1 text-[10px] font-mono text-surface-500 tabular-nums">v{APP_VERSION}</div>
         {/if}
       </div>
     </aside>

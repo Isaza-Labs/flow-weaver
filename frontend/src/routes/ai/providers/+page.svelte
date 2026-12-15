@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
     // CRUD for AI providers (OpenAI / Anthropic / Gemini / DeepSeek / Kimi /
     // Ollama / any other OpenAI-compatible endpoint via `custom`). The API key is
     // encrypted server-side via ICredentialEncryptionService — the list
@@ -303,6 +304,7 @@
 <svelte:head><title>AI Providers · FlowWeaver</title></svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-5">
+    <SectionNav id="ai-studio" />
     <PageHeader
         title="AI Providers"
         description="Connect FlowWeaver to an LLM backend. Keys are encrypted server-side and never returned to the UI."

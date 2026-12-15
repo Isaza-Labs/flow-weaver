@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SectionNav from '$lib/components/SectionNav.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
@@ -322,7 +323,8 @@
 
 <svelte:head><title>MCP servers · FlowWeaver</title></svelte:head>
 
-<div class="p-6 space-y-6">
+<div class="p-6 max-w-7xl mx-auto space-y-5">
+  <SectionNav id="integrations" />
   <PageHeader
     title="MCP servers"
     description="Register external Model Context Protocol servers. The agent and the mcp_call workflow node can call their tools."
