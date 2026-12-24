@@ -69,7 +69,7 @@
     <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
     <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
     <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
-    <PackageReference Include="YamlDotNet" Version="16.2.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <!-- AWS KMS for the DataProtection keyring wrap. Loaded
          unconditionally; activation is a runtime config decision (see
          DataProtection:KmsProvider in appsettings). When the provider is
