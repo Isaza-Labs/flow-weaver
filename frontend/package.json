@@ -22,7 +22,7 @@
 		"svelte": "^5.57.2",
 		"svelte-check": "^4.4.2",
 		"typescript": "^5.9.3",
-		"vite": "^7.3.7"
+		"vite": "^7.3.8"
 	},
 	"dependencies": {
 		"@dagrejs/dagre": "^3.0.0",
